@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Program Diskon Pembelanjaan</title>
+    <style>
+        input, button, div {
+            padding: 8px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Program Diskon Pembelanjaan</h2>
+
+    <input type="number" id="totalPembelian" placeholder="Masukkan total pembelian">
+    <button onclick="hitungDiskon()">Hitung</button>
+
+    <div id="hasil"></div>
+
+    <script>
+        function hitungDiskon() {
+            let totalPembelian = parseInt(document.getElementById("totalPembelian").value);
+            let totalBayar;
+            let output;
+
+            if (totalPembelian > 100000) {
+                let diskon = totalPembelian * 5 / 100;
+                totalBayar = totalPembelian - diskon;
+                output = "Anda mendapatkan diskon 5%<br>" +
+                         "Diskon: Rp" + diskon + "<br>" +
+                         "Total yang harus dibayar: Rp" + totalBayar;
+            } else {
+                totalBayar = totalPembelian;
+                output = "Anda tidak mendapatkan diskon<br>" +
+                         "Total yang harus dibayar: Rp" + totalBayar;
+            }
+
+            document.getElementById("hasil").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>

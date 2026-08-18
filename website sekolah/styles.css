@@ -1,0 +1,223 @@
+/* =========================================================
+   SMAN 9 MALANG — design tokens
+   Theme: "Puncak" — contour lines of the hillside the campus sits on
+   ========================================================= */
+:root{
+  --pine-950:#14261D;
+  --pine-800:#1F3A2C;
+  --pine-700:#2A4C3A;
+  --sage-50:#F7F8F4;
+  --sage-100:#EEF1E9;
+  --sage-200:#DFE6D8;
+  --gold-600:#B9862D;
+  --gold-500:#CFA24F;
+  --clay-700:#7C4A2D;
+  --ink-900:#1C2A22;
+  --ink-600:#4A5A50;
+  --paper:#FCFBF7;
+
+  --font-display:"Fraunces", Georgia, serif;
+  --font-body:"Inter", -apple-system, sans-serif;
+  --font-mono:"IBM Plex Mono", monospace;
+
+  --radius:2px;
+  --max-w:1120px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink-900);
+  background:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 28px;}
+
+/* ---------- Nav ---------- */
+.site-nav{
+  position:sticky; top:0; z-index:50;
+  background:var(--paper);
+  border-bottom:1px solid var(--sage-200);
+}
+.site-nav .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  height:76px;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none; color:var(--ink-900);
+}
+.brand-mark{
+  width:40px; height:40px; border-radius:50%;
+  background:var(--pine-950); color:var(--sage-50);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:600; font-size:19px;
+  flex:none;
+}
+.brand-text{font-family:var(--font-display); font-weight:600; font-size:16px; line-height:1.15;}
+.brand-text small{display:block; font-family:var(--font-mono); font-weight:400; font-size:10.5px; letter-spacing:.08em; color:var(--ink-600); text-transform:uppercase; margin-top:2px;}
+
+.nav-links{display:flex; gap:2px; list-style:none; margin:0; padding:0;}
+.nav-links a{
+  display:block; padding:10px 16px; text-decoration:none;
+  font-size:14.5px; font-weight:500; color:var(--ink-600);
+  border-bottom:2px solid transparent;
+  transition:color .15s, border-color .15s;
+}
+.nav-links a:hover, .nav-links a.active{color:var(--pine-950); border-color:var(--gold-600);}
+
+/* ---------- Eyebrow / labels ---------- */
+.eyebrow{
+  font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.14em;
+  font-size:12px; color:var(--gold-600); font-weight:500;
+  display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.eyebrow::before{content:""; width:22px; height:1px; background:var(--gold-600);}
+
+/* ---------- Hero (contour) ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  background:var(--pine-950); color:var(--sage-50);
+  padding:96px 0 84px;
+}
+.hero .contour-svg{
+  position:absolute; inset:0; width:100%; height:100%;
+  opacity:.35; pointer-events:none;
+}
+.hero .wrap{position:relative; z-index:2;}
+.hero-eyebrow{color:var(--gold-500);}
+.hero-eyebrow::before{background:var(--gold-500);}
+.hero h1{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(34px,5.4vw,58px); line-height:1.06; margin:0 0 22px; max-width:16ch;
+  letter-spacing:-.01em;
+}
+.hero p.lede{
+  font-size:17.5px; max-width:52ch; color:var(--sage-200); margin:0 0 34px;
+}
+.hero-stats{display:flex; flex-wrap:wrap; gap:0; border-top:1px solid rgba(247,248,244,.18); margin-top:40px; padding-top:28px;}
+.hero-stat{padding-right:44px; margin-right:44px; border-right:1px solid rgba(247,248,244,.18);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat b{display:block; font-family:var(--font-mono); font-size:26px; color:var(--gold-500); font-weight:500;}
+.hero-stat span{font-size:12.5px; color:var(--sage-200); text-transform:uppercase; letter-spacing:.05em;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 22px; font-size:14.5px; font-weight:600;
+  text-decoration:none; border-radius:var(--radius);
+  border:1px solid transparent; cursor:pointer;
+}
+.btn-gold{background:var(--gold-600); color:var(--pine-950);}
+.btn-gold:hover{background:var(--gold-500);}
+.btn-outline{border-color:rgba(247,248,244,.4); color:var(--sage-50);}
+.btn-outline:hover{border-color:var(--sage-50);}
+.btn-dark{background:var(--pine-950); color:var(--sage-50);}
+.btn-dark:hover{background:var(--pine-800);}
+
+/* ---------- Sections ---------- */
+section{padding:76px 0;}
+section.alt{background:var(--sage-100);}
+h2.section-title{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(26px,3.2vw,36px); margin:0 0 16px; letter-spacing:-.01em;
+}
+p.section-lede{color:var(--ink-600); max-width:60ch; font-size:16px; margin:0 0 44px;}
+
+/* ---------- Nav cards (home) ---------- */
+.card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.nav-card{
+  background:var(--paper); border:1px solid var(--sage-200);
+  padding:32px 26px; text-decoration:none; color:var(--ink-900);
+  position:relative; overflow:hidden; transition:border-color .15s, transform .15s;
+}
+.nav-card:hover{border-color:var(--gold-600); transform:translateY(-3px);}
+.nav-card .num{font-family:var(--font-mono); font-size:12px; color:var(--gold-600); letter-spacing:.1em;}
+.nav-card h3{font-family:var(--font-display); font-size:22px; margin:14px 0 10px; font-weight:600;}
+.nav-card p{font-size:14.5px; color:var(--ink-600); margin:0 0 18px;}
+.nav-card .go{font-size:13.5px; font-weight:600; color:var(--pine-950);}
+
+/* ---------- Timeline (sejarah) ---------- */
+.timeline{border-left:2px solid var(--sage-200); margin-left:6px; padding-left:36px;}
+.tl-item{position:relative; padding-bottom:38px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:""; position:absolute; left:-42px; top:4px;
+  width:11px; height:11px; border-radius:50%;
+  background:var(--gold-600); border:2px solid var(--paper); outline:2px solid var(--gold-600);
+}
+.tl-year{font-family:var(--font-mono); font-size:13px; color:var(--gold-600); font-weight:600; letter-spacing:.05em;}
+.tl-item h4{font-family:var(--font-display); font-size:19px; margin:6px 0 8px; font-weight:600;}
+.tl-item p{font-size:14.5px; color:var(--ink-600); margin:0; max-width:56ch;}
+
+/* ---------- Visi Misi ---------- */
+.vm-grid{display:grid; grid-template-columns:1fr 1.3fr; gap:48px; align-items:start;}
+.visi-block{background:var(--pine-950); color:var(--sage-50); padding:38px 32px;}
+.visi-block .eyebrow{color:var(--gold-500);}
+.visi-block .eyebrow::before{background:var(--gold-500);}
+.visi-block p{font-family:var(--font-display); font-size:21px; line-height:1.4; margin:0; font-weight:500;}
+.misi-list{list-style:none; margin:0; padding:0; counter-reset:misi;}
+.misi-list li{
+  counter-increment:misi; position:relative; padding:18px 0 18px 46px;
+  border-bottom:1px solid var(--sage-200); font-size:15px;
+}
+.misi-list li:first-child{padding-top:0;}
+.misi-list li::before{
+  content:counter(misi,decimal-leading-zero);
+  position:absolute; left:0; top:18px;
+  font-family:var(--font-mono); color:var(--gold-600); font-size:13px; font-weight:600;
+}
+
+/* ---------- Prestasi cards ---------- */
+.prestasi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.prestasi-card{background:var(--paper); border:1px solid var(--sage-200); padding:26px;}
+.prestasi-tag{
+  display:inline-block; font-family:var(--font-mono); font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--clay-700); background:var(--sage-100);
+  padding:4px 9px; margin-bottom:14px;
+}
+.prestasi-card h4{font-family:var(--font-display); font-size:18px; margin:0 0 8px; font-weight:600;}
+.prestasi-card p{font-size:14px; color:var(--ink-600); margin:0;}
+
+/* ---------- Ekskul grid ---------- */
+.ekskul-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--sage-200); border:1px solid var(--sage-200);}
+.ekskul-item{background:var(--paper); padding:22px 18px; font-size:14.5px; font-weight:600;}
+.ekskul-item span{display:block; font-family:var(--font-mono); font-size:11px; font-weight:400; color:var(--ink-600); margin-top:6px; text-transform:none;}
+
+/* ---------- Lokasi ---------- */
+.lokasi-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--sage-200);}
+.lokasi-info{padding:44px; background:var(--paper);}
+.lokasi-info dl{margin:28px 0 0;}
+.lokasi-info dt{font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-600); margin-top:22px;}
+.lokasi-info dt:first-child{margin-top:0;}
+.lokasi-info dd{margin:6px 0 0; font-size:15px;}
+.map-frame{min-height:420px;}
+.map-frame iframe{width:100%; height:100%; min-height:420px; border:0; display:block;}
+
+/* ---------- Footer ---------- */
+footer{background:var(--pine-950); color:var(--sage-200); padding:52px 0 30px; position:relative; overflow:hidden;}
+footer .wrap{position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+footer .foot-brand{font-family:var(--font-display); color:var(--sage-50); font-size:20px; font-weight:600;}
+footer .foot-meta{font-size:13px; color:rgba(247,248,244,.55);}
+footer .foot-links{display:flex; gap:22px; list-style:none; padding:0; margin:0; font-size:13.5px;}
+footer .foot-links a{text-decoration:none; color:var(--sage-200);}
+footer .foot-links a:hover{color:var(--gold-500);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .nav-links{display:none;}
+  .card-grid, .prestasi-grid{grid-template-columns:1fr;}
+  .ekskul-grid{grid-template-columns:repeat(2,1fr);}
+  .vm-grid, .lokasi-grid{grid-template-columns:1fr;}
+  .hero{padding:64px 0 56px;}
+}
+
+/* ---------- Reduced motion / focus ---------- */
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+a:focus-visible, button:focus-visible{outline:2px solid var(--gold-600); outline-offset:2px;}

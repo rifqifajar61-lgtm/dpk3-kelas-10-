@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Program Menghitung Luas Bidang</title>
+    <style>
+        input, button, div {
+            padding: 8px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Program Menghitung Luas Bidang</h2>
+
+    <p>Pilih bangun datar:<br>
+    1. Persegi Panjang<br>
+    2. Persegi<br>
+    3. Segitiga</p>
+
+    <input type="number" id="pilihan" placeholder="Masukkan pilihan (1/2/3)">
+    <button onclick="tampilkanInput()">Pilih</button>
+
+    <div id="formInput"></div>
+    <div id="hasil"></div>
+
+    <script>
+        function tampilkanInput() {
+            let pilihan = parseInt(document.getElementById("pilihan").value);
+            let formInput = document.getElementById("formInput");
+            let hasil = document.getElementById("hasil");
+            hasil.innerHTML = "";
+
+            if (pilihan === 1) {
+                formInput.innerHTML =
+                    "<p>Menghitung luas persegi panjang</p>" +
+                    "Panjang: <input type='number' id='panjang'><br>" +
+                    "Lebar: <input type='number' id='lebar'><br>" +
+                    "<button onclick='hitungPersegiPanjang()'>Hitung</button>";
+            } else if (pilihan === 2) {
+                formInput.innerHTML =
+                    "<p>Menghitung luas persegi</p>" +
+                    "Sisi: <input type='number' id='sisi'><br>" +
+                    "<button onclick='hitungPersegi()'>Hitung</button>";
+            } else if (pilihan === 3) {
+                formInput.innerHTML =
+                    "<p>Menghitung luas segitiga</p>" +
+                    "Alas: <input type='number' id='alas'><br>" +
+                    "Tinggi: <input type='number' id='tinggi'><br>" +
+                    "<button onclick='hitungSegitiga()'>Hitung</button>";
+            } else {
+                formInput.innerHTML = "";
+                hasil.innerHTML = "Mohon maaf kode yang Anda pilih salah";
+            }
+        }
+
+        function hitungPersegiPanjang() {
+            let panjang = parseFloat(document.getElementById("panjang").value);
+            let lebar = parseFloat(document.getElementById("lebar").value);
+            let luasPP = panjang * lebar;
+            document.getElementById("hasil").innerHTML = "Luas persegi panjang = " + luasPP;
+        }
+
+        function hitungPersegi() {
+            let sisi = parseFloat(document.getElementById("sisi").value);
+            let luasPersegi = sisi * sisi;
+            document.getElementById("hasil").innerHTML = "Luas persegi = " + luasPersegi;
+        }
+
+        function hitungSegitiga() {
+            let alas = parseFloat(document.getElementById("alas").value);
+            let tinggi = parseFloat(document.getElementById("tinggi").value);
+            let luasSegitiga = 0.5 * alas * tinggi;
+            document.getElementById("hasil").innerHTML = "Luas segitiga = " + luasSegitiga;
+        }
+    </script>
+
+</body>
+</html>
